@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2f5d50">
+<meta name="robots" content="noindex,nofollow">
+<title>하루 기록</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header>
+  <div class="date" id="date"></div>
+  <div class="clock" id="clock">--:--</div>
+  <nav><button data-tab="home" class="on">기록</button><button data-tab="report">리포트</button><button data-tab="settings">설정</button></nav>
+</header>
+<main>
+  <div id="stop" class="stop"></div>
+  <section id="tab-home">
+    <div class="sync" id="sync"></div>
+    <div class="card" id="cSleep">
+      <h2>😴 수면</h2>
+      <div class="state" id="sleepState">-</div>
+      <button class="big" id="bSleep">잘게요</button>
+    </div>
+    <div class="card" id="cFast">
+      <h2>🍽 단식</h2>
+      <div class="state" id="fastState">-</div>
+      <div class="bar"><i id="fastBar"></i></div>
+      <button class="big" id="bFast">단식 시작</button>
+    </div>
+    <div class="card">
+      <h2>💊 영양제</h2>
+      <div class="supps" id="supps"></div>
+    </div>
+    <div class="card">
+      <h2>⚖️ 체중</h2>
+      <div class="row"><input id="kg" type="number" inputmode="decimal" step="0.1" min="20" max="300" placeholder="예: 72.4"><button class="mid" id="bKg">기록</button></div>
+      <div class="muted" id="lastKg"></div>
+    </div>
+    <div class="card">
+      <label class="chk"><input type="checkbox" id="useTime"> 시간 바꿔 기록 (깜빡하고 늦게 누를 때)</label>
+      <input type="datetime-local" id="when" hidden>
+    </div>
+    <div class="card">
+      <h2>오늘 기록</h2>
+      <ul class="list" id="todayList"></ul>
+    </div>
+    <div id="msg" class="msg" role="status" aria-live="polite"></div>
+  </section>
+
+  <section id="tab-report" hidden>
+    <div class="card">
+      <div class="row"><select id="ym"></select><button class="mid" id="bReport">보기</button></div>
+      <div class="muted">매월 1일 아침 지난 달 리포트가 디스코드로 옵니다.</div>
+    </div>
+    <div id="reportOut"></div>
+  </section>
+
+  <section id="tab-settings" hidden>
+    <div class="card">
+      <h2>설정</h2>
+      <label>영양제 목록 (쉼표로 구분)<input id="sSupp" placeholder="종합비타민, 오메가3, 유산균"></label>
+      <label>목표 수면 (시간)<input id="sSleep" type="number" inputmode="decimal" step="0.5" min="3" max="12"></label>
+      <label>목표 단식 (시간)<input id="sFast" type="number" inputmode="decimal" step="1" min="8" max="48"></label>
+      <label>목표 체중 (kg, 비워 두면 표시 안 함)<input id="sWeight" type="number" inputmode="decimal" step="0.1"></label>
+      <button class="big" id="bSave">저장</button>
+      <div class="msg" id="setMsg"></div>
+    </div>
+    <div class="card">
+      <h2>앱 정보</h2>
+      <div class="muted">하루 기록 v<span id="ver"></span> · 기기 <span id="dev">-</span><br>홈 화면에 추가: 크롬 ⋮ → '홈 화면에 추가'</div>
+      <div id="updBox"></div>
+    </div>
+  </section>
+</main>
+<script src="updater.js"></script>
+<script src="app.js"></script>
+</body></html>

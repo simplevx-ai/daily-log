@@ -1,0 +1,53 @@
+:root{--g:#2f5d50;--g2:#e5f1ec;--ink:#15181c;--mute:#5d6670;--line:#dfe5e3;--card:#f6f8f7;--warn:#b3360b;--warnbg:#fff1ea;--ok:#1f7a4d}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:14px 16px 0;position:sticky;top:0;z-index:5}
+.date{font-size:14px;opacity:.9}.clock{font:700 40px/1.1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+nav{display:flex;gap:4px;margin-top:8px}
+nav button{flex:1;background:none;border:0;color:#fff;opacity:.7;font:inherit;font-size:16px;padding:10px 0 12px;border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{opacity:1;font-weight:700;border-bottom-color:#ffd60a}
+main{max-width:520px;margin:0 auto;padding:14px 16px 40px}
+.card{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+h2{font-size:17px;margin:0 0 6px}
+.state{font-size:17px;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.state b{font-size:26px}
+.big{display:block;width:100%;min-height:64px;border:0;border-radius:14px;background:var(--g);color:#fff;font-weight:700;font-size:21px;font-family:inherit;cursor:pointer}
+.big.alt{background:#c2410c}
+.big:disabled{opacity:.5}
+.mid{min-height:52px;padding:0 18px;border:0;border-radius:12px;background:var(--g);color:#fff;font-weight:700;font-size:17px;font-family:inherit;cursor:pointer;white-space:nowrap}
+.row{display:flex;gap:8px;align-items:center}
+input,select{width:100%;font:inherit;font-size:18px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;min-height:52px;background:#fff;color:var(--ink)}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:12px}
+label input{margin-top:4px}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);margin:0}
+.chk input{width:22px;height:22px;min-height:0}
+#when{margin-top:10px}
+.supps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.supps button{min-height:56px;border-radius:12px;border:2px solid var(--g);background:#fff;color:var(--g);font-weight:700;font-size:16px;font-family:inherit;cursor:pointer;padding:6px}
+.supps button.done{background:var(--g2);border-color:var(--g2);color:var(--ok)}
+.supps small{display:block;font-weight:400;font-size:12px}
+.bar{height:10px;background:#dfe7e4;border-radius:6px;overflow:hidden;margin:-4px 0 12px}
+.bar i{display:block;height:100%;width:0;background:#ffb000}
+.bar i.full{background:var(--ok)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.list li:last-child{border:0}
+.list .x{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;color:var(--mute);cursor:pointer}
+.pend{color:#b26a00;font-size:12px}
+.muted{color:var(--mute);font-size:13px}
+.msg{font-size:15px;margin-top:8px}.msg.no{color:var(--warn)}.msg.ok{color:var(--ok)}
+.sync{font-size:13px;color:#b26a00;margin-bottom:8px}.sync:empty{display:none}
+.stop{display:none;background:var(--warnbg);color:var(--warn);border-radius:14px;padding:16px;font-size:16px;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.kpi{background:#fff;border-radius:12px;padding:10px 12px}
+.kpi .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi .k{font-size:13px;color:var(--mute)}
+.chart{display:flex;align-items:flex-end;gap:2px;height:110px;border-bottom:1px solid var(--line);position:relative;margin:6px 0 4px}
+.chart span{flex:1;background:#7fb3a2;border-radius:3px 3px 0 0;min-height:2px}
+.chart span.hit{background:var(--g)}
+.chart .goal{position:absolute;left:0;right:0;border-top:2px dashed #e07a00}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal div{aspect-ratio:1;border-radius:4px;background:#e8ecea;font-size:11px;display:flex;align-items:center;justify-content:center;color:var(--mute)}
+.cal div.all{background:var(--g);color:#fff}.cal div.some{background:#a9d1c3;color:var(--ink)}
+.btn{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.btn.primary{background:var(--g);color:#fff;border:0}.btn.block{display:block;width:100%}
