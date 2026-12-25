@@ -1,5 +1,5 @@
 /* 하루 기록 — 수면·단식·영양제·체중 (폰 화면) */
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.0.1';
 const $ = (s) => document.querySelector(s);
 const pad = (n) => String(n).padStart(2, '0');
 const WD = '일월화수목금토';
